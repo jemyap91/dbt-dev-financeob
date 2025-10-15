@@ -39,6 +39,5 @@ models:
     silver:
       +materialized: incremental
       +incremental_strategy: merge
-      +schema: silver
       +file_format: delta
       +on_schema_change: sync_all_columns
