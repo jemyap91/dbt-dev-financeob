@@ -1,0 +1,111 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: orderbooks_main
+    schema: bronze
+    description: "Bronze layer containing processed orderbook data extracted from .xlsx files"
+    
+    tables:
+      - name: orderbook
+        description: "Procssed orderbook data from Excel files, includes metadata"
+        columns:
+          - name: JobNumber
+            description: "Unique job identifier"
+            data_type: string
+          
+          - name: Office
+            description: "Office location"
+            data_type: string
+          
+          - name: office_div
+            description: "Office division"
+            data_type: string
+          
+          - name: ProjectTitle
+            description: "Project title"
+            data_type: string
+          
+          - name: Client
+            description: "Client name"
+            data_type: string
+          
+          - name: location_country
+            description: "Project location country"
+            data_type: string
+          
+          - name: gross_fee_usd
+            description: "Total gross fee in USD"
+            data_type: decimal(18,2)
+          
+          - name: fee_earned_usd
+            description: "Fee earned to date in USD"
+            data_type: decimal(18,2)
+          
+          - name: gross_fee_yet_to_be_earned_usd
+            description: "Remaining fee to be earned in USD"
+            data_type: decimal(18,2)
+          
+          - name: Currency
+            description: "Original currency code"
+            data_type: string
+          
+          - name: GrossFee
+            description: "Gross fee in original currency (to be dropped in silver)"
+            data_type: decimal(18,2)
+          
+          - name: GrossFeeEarned
+            description: "Fee earned in original currency (to be dropped in silver)"
+            data_type: decimal(18,2)
+          
+          - name: GrossFeeYetToBeEarned
+            description: "Remaining fee in original currency (to be dropped in silver)"
+            data_type: decimal(18,2)
+          
+          - name: Status
+            description: "Project status (raw, needs standardization)"
+            data_type: string
+          
+          - name: NewProject
+            description: "Flag indicating if this is a new project (1=new, 0=existing)"
+            data_type: int
+          
+          - name: StartDate
+            description: "Project start date"
+            data_type: date
+          
+          - name: anticipated_end_date
+            description: "Expected project end date"
+            data_type: date
+          
+          - name: ProjectType
+            description: "Type of project (raw, needs standardization)"
+            data_type: string
+          
+          - name: source_file
+            description: "Source Excel filename"
+            data_type: string
+          
+          - name: source_mtime
+            description: "Source file modification timestamp"
+            data_type: timestamp
+          
+          - name: data_year
+            description: "Year extracted from filename"
+            data_type: int
+          
+          - name: data_month
+            description: "Month name extracted from filename (e.g., 'Mar', 'Jun')"
+            data_type: string
+          
+          - name: data_month_num
+            description: "Month number extracted from filename (1-12)"
+            data_type: int
+          
+          - name: data_collection_date
+            description: "Date when data was collected from source file"
+            data_type: date
+          
+          - name: row_hash
+            description: "MD5 hash for deduplication based on JobNumber, ProjectTitle, Client, Office"
+            data_type: string

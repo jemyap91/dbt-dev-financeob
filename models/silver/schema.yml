@@ -1,0 +1,125 @@
+version: 2
+
+models:
+  - name: orderbook_clean_dbt
+    description: "Silver layer orderbook with data quality checks, standardization, and derived metrics"
+    columns:
+      - name: row_hash
+        description: "Primary key - MD5 hash for deduplication"
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: JobNumber
+        description: "Unique job identifier"
+        data_tests:
+          - not_null
+      
+      - name: ProjectTitle
+        description: "Project title"
+        data_tests:
+          - not_null
+      
+      - name: Client
+        description: "Client name"
+        data_tests:
+          - not_null
+      
+      - name: Office
+        description: "Office location"
+        data_tests:
+          - not_null
+      
+      - name: office_div
+        description: "Office division"
+      
+      - name: location_country
+        description: "Project location country"
+      
+      - name: gross_fee_usd
+        description: "Total gross fee in USD"
+      
+      - name: fee_earned_usd
+        description: "Fee earned to date in USD"
+      
+      - name: gross_fee_yet_to_be_earned_usd
+        description: "Remaining fee to be earned in USD"
+      
+      - name: Currency
+        description: "Original currency code"
+      
+      - name: Status
+        description: "Raw project status from source"
+      
+      - name: NewProject
+        description: "Flag: 1 if new project, 0 if existing"
+      
+      - name: StartDate
+        description: "Project start date"
+      
+      - name: anticipated_end_date
+        description: "Expected project end date"
+      
+      - name: ProjectType
+        description: "Raw project type from source"
+      
+      - name: project_type_std
+        description: "Standardized project type category"
+        data_tests:
+          - accepted_values:
+              values: ['Commercial', 'Residential', 'Mixed Use Development', 
+                      'Industrial', 'Infrastructure', 'Hotel & Resort', 
+                      'Mining & Resources', 'Water & Environment', 'Aviation',
+                      'Data Center', 'Healthcare', 'Cancelled', 
+                      'Community & Institutional', 'Unknown/Null', 'Other/Unknown']
+      
+      - name: status_std
+        description: "Standardized status category"
+      
+      - name: is_valid_record
+        description: "TRUE if record has all required core fields"
+        data_tests:
+          - not_null
+      
+      - name: has_financial_issues
+        description: "TRUE if gross_fee_usd != (fee_earned_usd + gross_fee_yet_to_be_earned_usd)"
+        data_tests:
+          - not_null
+      
+      - name: has_date_issues
+        description: "TRUE if StartDate > anticipated_end_date"
+        data_tests:
+          - not_null
+      
+      - name: project_duration_days
+        description: "Number of days between start and end date"
+      
+      - name: days_until_end
+        description: "Days from today until project end (negative if past)"
+      
+      - name: fee_completion_pct
+        description: "Percentage of fee earned (0-100)"
+      
+      - name: project_status_derived
+        description: "Derived status: COMPLETED, ACTIVE, UPCOMING, or UNKNOWN"
+        data_tests:
+          - accepted_values:
+              values: ['COMPLETED', 'ACTIVE', 'UPCOMING', 'UNKNOWN']
+      
+      - name: source_file
+        description: "Original Excel filename"
+      
+      - name: source_mtime
+        description: "Source file modification timestamp"
+      
+      - name: data_year
+        description: "Year extracted from filename"
+      
+      - name: data_month
+        description: "Month name from filename (e.g., 'Mar')"
+      
+      - name: data_month_num
+        description: "Month number from filename (1-12)"
+      
+      - name: data_collection_date
+        description: "Date when data was collected"
